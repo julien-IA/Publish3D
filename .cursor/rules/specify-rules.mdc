@@ -1,0 +1,25 @@
+﻿# publish3D Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-10-08
+
+## Active Technologies
+- JavaScript ES2022, Node.js 18+, React 18+ + Vite (build tool), React.js (frontend), Node.js/Express (backend), minimal libraries (003-construit-un-mvp)
+
+## Project Structure
+```
+backend/
+frontend/
+tests/
+```
+
+## Commands
+npm test; npm run lint
+
+## Code Style
+JavaScript ES2022, Node.js 18+, React 18+: Follow standard conventions
+
+## Recent Changes
+- 003-construit-un-mvp: Added JavaScript ES2022, Node.js 18+, React 18+ + Vite (build tool), React.js (frontend), Node.js/Express (backend), minimal libraries
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

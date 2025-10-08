@@ -48,6 +48,8 @@ description: "Task list template for feature implementation"
 - [ ] T001 Create project structure per implementation plan
 - [ ] T002 Initialize [language] project with [framework] dependencies
 - [ ] T003 [P] Configure linting and formatting tools
+- [ ] T004 [P] Setup testing framework and coverage reporting
+- [ ] T005 [P] Configure performance monitoring tools
 
 ---
 
@@ -153,6 +155,9 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX [P] Code quality review and technical debt assessment
+- [ ] TXXX [P] User experience consistency audit
+- [ ] TXXX Performance testing and optimization
 
 ---
 

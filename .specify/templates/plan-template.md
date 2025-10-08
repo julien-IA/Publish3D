@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Code Quality**: Architecture MUST follow established patterns and maintainability standards
+- **Testing Strategy**: TDD approach MUST be planned with unit, integration, and contract tests
+- **User Experience**: Design consistency MUST be maintained across all features
+- **Performance**: Performance benchmarks MUST be defined and measurable
+- **Documentation**: Comprehensive documentation plan MUST be included
 
 ## Project Structure
 

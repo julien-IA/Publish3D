@@ -5,6 +5,7 @@
 
 import { CVProfile } from '../models/CVProfile.js';
 import { logger } from '../utils/logger.js';
+import crypto from 'crypto';
 
 export class CVService {
     constructor() {
@@ -466,6 +467,273 @@ export class CVService {
         }
 
         return cleanedCount;
+    }
+
+    /**
+     * Generate share token for CV profile
+     * @param {string} profileId - Profile ID
+     * @param {string} userId - User ID
+     * @param {number} expiresIn - Expiration time in hours (optional)
+     * @returns {Object} Share token data
+     */
+    async generateShareToken(profileId, userId, expiresIn = 24 * 30) { // Default 30 days
+        try {
+            const profile = await this.getCVProfile(profileId);
+            if (!profile) {
+                throw new Error('CV profile not found');
+            }
+
+            // Verify ownership
+            if (profile.userId !== userId) {
+                throw new Error('Unauthorized access to CV profile');
+            }
+
+            // Generate new token
+            const token = crypto.randomBytes(32).toString('hex');
+            const expiresAt = new Date(Date.now() + expiresIn * 60 * 60 * 1000);
+
+            // Update profile with new token
+            profile.shareToken = token;
+            profile.tokenExpiresAt = expiresAt;
+            profile.lastUpdatedAt = new Date();
+
+            // Store updated profile
+            this.cvProfiles.set(profile.id, profile);
+
+            logger.info('Share token generated', {
+                profileId,
+                userId,
+                expiresAt
+            });
+
+            return {
+                token,
+                expiresAt,
+                profileId
+            };
+
+        } catch (error) {
+            logger.error('Failed to generate share token', {
+                profileId,
+                userId,
+                error: error.message
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Validate share token and get profile
+     * @param {string} shareToken - Share token
+     * @returns {Object} Validation result with profile
+     */
+    async getCVProfileByShareToken(shareToken) {
+        try {
+            // Find profile by share token
+            for (const profile of this.cvProfiles.values()) {
+                if (profile.shareToken === shareToken) {
+                    // Check if token is expired
+                    if (profile.tokenExpiresAt && new Date() > new Date(profile.tokenExpiresAt)) {
+                        logger.warn('Share token expired', { shareToken });
+                        return null;
+                    }
+                    return profile;
+                }
+            }
+            return null;
+
+        } catch (error) {
+            logger.error('Failed to get CV profile by share token', {
+                shareToken,
+                error: error.message
+            });
+            return null;
+        }
+    }
+
+    /**
+     * Record view for analytics
+     * @param {string} profileId - Profile ID
+     * @returns {Object} View record result
+     */
+    async recordView(profileId) {
+        try {
+            const profile = await this.getCVProfile(profileId);
+            if (!profile) {
+                return { success: false, error: 'Profile not found' };
+            }
+
+            // Increment view count
+            profile.incrementViewCount();
+
+            // Track view details
+            const viewId = this.generateId();
+            const view = {
+                id: viewId,
+                profileId: profile.id,
+                timestamp: new Date().toISOString(),
+                ip: 'unknown', // Would be passed from request
+                userAgent: 'unknown'
+            };
+
+            // Store view tracking
+            if (!this.viewTracking.has(profile.id)) {
+                this.viewTracking.set(profile.id, []);
+            }
+            this.viewTracking.get(profile.id).push(view);
+
+            // Update profile
+            this.cvProfiles.set(profile.id, profile);
+
+            return { success: true, viewId, viewCount: profile.viewCount };
+
+        } catch (error) {
+            logger.error('Failed to record view', {
+                profileId,
+                error: error.message
+            });
+            return { success: false, error: error.message };
+        }
+    }
+
+    /**
+     * Get CV analytics for a profile
+     * @param {string} profileId - Profile ID
+     * @param {string} userId - User ID (for authorization)
+     * @returns {Object} Analytics data
+     */
+    async getCVAnalytics(profileId, userId) {
+        try {
+            const profile = await this.getCVProfile(profileId);
+            if (!profile) {
+                throw new Error('CV profile not found');
+            }
+
+            // Verify ownership
+            if (profile.userId !== userId) {
+                throw new Error('Unauthorized access to CV analytics');
+            }
+
+            const views = this.viewTracking.get(profileId) || [];
+            const recentViews = views.filter(view => {
+                const viewDate = new Date(view.timestamp);
+                const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                return viewDate > weekAgo;
+            });
+
+            return {
+                profileId: profile.id,
+                viewCount: profile.viewCount,
+                recentViews: recentViews.length,
+                lastViewedAt: views.length > 0 ? views[views.length - 1].timestamp : null,
+                isPublic: profile.isPublic,
+                shareUrl: profile.getShareUrl(),
+                analytics: profile.getAnalytics()
+            };
+
+        } catch (error) {
+            logger.error('Failed to get CV analytics', {
+                profileId,
+                userId,
+                error: error.message
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Create or update CV profile
+     * @param {string} userId - User ID
+     * @param {Object} cvData - CV data
+     * @returns {CVProfile} Created/updated profile
+     */
+    async createOrUpdateCVProfile(userId, cvData) {
+        try {
+            // Check if user already has a CV profile
+            const existingProfile = await this.getCVProfileByUserId(userId);
+            
+            if (existingProfile) {
+                // Update existing profile
+                return await this.updateCVProfile(existingProfile.id, cvData);
+            } else {
+                // Create new profile
+                const profileData = {
+                    ...cvData,
+                    userId: userId,
+                    isPublic: false,
+                    viewCount: 0
+                };
+                return await this.createCVProfile(profileData);
+            }
+
+        } catch (error) {
+            logger.error('Failed to create or update CV profile', {
+                userId,
+                error: error.message
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Update CV profile with authorization
+     * @param {string} cvId - CV ID
+     * @param {string} userId - User ID
+     * @param {Object} cvData - CV data
+     * @returns {CVProfile} Updated profile
+     */
+    async updateCVProfileWithAuth(cvId, userId, cvData) {
+        try {
+            const profile = await this.getCVProfile(cvId);
+            if (!profile) {
+                throw new Error('CV profile not found');
+            }
+
+            // Verify ownership
+            if (profile.userId !== userId) {
+                throw new Error('Unauthorized access to CV profile');
+            }
+
+            return await this.updateCVProfile(cvId, cvData);
+
+        } catch (error) {
+            logger.error('Failed to update CV profile', {
+                cvId,
+                userId,
+                error: error.message
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Delete CV profile with authorization
+     * @param {string} cvId - CV ID
+     * @param {string} userId - User ID
+     * @returns {boolean} Success status
+     */
+    async deleteCVProfileWithAuth(cvId, userId) {
+        try {
+            const profile = await this.getCVProfile(cvId);
+            if (!profile) {
+                return false;
+            }
+
+            // Verify ownership
+            if (profile.userId !== userId) {
+                throw new Error('Unauthorized access to CV profile');
+            }
+
+            return await this.deleteCVProfile(cvId);
+
+        } catch (error) {
+            logger.error('Failed to delete CV profile', {
+                cvId,
+                userId,
+                error: error.message
+            });
+            return false;
+        }
     }
 
     /**

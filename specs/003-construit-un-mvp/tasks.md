@@ -98,19 +98,19 @@ description: "Task list template for feature implementation"
 
 - [ ] T038 [P] [US2] Create CVProfile model in backend/src/models/CVProfile.js
 - [ ] T039 [US2] Implement CVService in backend/src/services/CVService.js (depends on T038)
-- [ ] T040 [US2] Create CV profile API endpoints in backend/src/api/cvProfile.js
-- [ ] T041 [US2] Implement share token generation and validation
-- [ ] T042 [US2] Create public CV access endpoint (no authentication required)
-- [ ] T043 [US2] Create CVData model for local storage in frontend/src/models/CVData.js
-- [ ] T044 [US2] Implement CV data management in frontend/src/services/CVService.js
-- [ ] T045 [US2] Create CVBuilderPage component in frontend/src/pages/CVBuilderPage.jsx
-- [ ] T046 [US2] Create CVPreview component in frontend/src/components/CVPreview.jsx
-- [ ] T047 [US2] Create CVSharing component in frontend/src/components/CVSharing.jsx
-- [ ] T048 [US2] Create PersonalInfoForm component in frontend/src/components/PersonalInfoForm.jsx
-- [ ] T049 [US2] Create EducationForm component in frontend/src/components/EducationForm.jsx
-- [ ] T050 [US2] Create ExperienceForm component in frontend/src/components/ExperienceForm.jsx
-- [ ] T051 [US2] Create SkillsForm component in frontend/src/components/SkillsForm.jsx
-- [ ] T052 [US2] Create PortfolioSelector component in frontend/src/components/PortfolioSelector.jsx
+- [x] T040 [US2] Create CV profile API endpoints in backend/src/api/cvProfile.js
+- [x] T041 [US2] Implement share token generation and validation
+- [x] T042 [US2] Create public CV access endpoint (no authentication required)
+- [x] T043 [US2] Create CVData model for local storage in frontend/src/models/CVData.js
+- [x] T044 [US2] Implement CV data management in frontend/src/services/CVService.js
+- [x] T045 [US2] Create CVBuilderPage component in frontend/src/pages/CVBuilderPage.jsx
+- [x] T046 [US2] Create CVPreview component in frontend/src/components/CVPreview.jsx
+- [x] T047 [US2] Create CVSharing component in frontend/src/components/CVSharing.jsx
+- [x] T048 [US2] Create PersonalInfoForm component in frontend/src/components/PersonalInfoForm.jsx
+- [x] T049 [US2] Create EducationForm component in frontend/src/components/EducationForm.jsx
+- [x] T050 [US2] Create ExperienceForm component in frontend/src/components/ExperienceForm.jsx
+- [x] T051 [US2] Create SkillsForm component in frontend/src/components/SkillsForm.jsx
+- [x] T052 [US2] Create PortfolioSelector component in frontend/src/components/PortfolioSelector.jsx
 - [ ] T053 [US2] Implement CV template system and styling
 - [ ] T054 [US2] Implement QR code generation for CV sharing
 - [ ] T055 [US2] Add CV analytics and view tracking

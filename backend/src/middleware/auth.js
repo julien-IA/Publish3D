@@ -1,6 +1,6 @@
-import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
-import { v4 as uuidv4 } from 'uuid';
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+const { v4: uuidv4 } = require('uuid');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret-change-in-production';
 const JWT_EXPIRES_IN = '7d';
@@ -10,7 +10,7 @@ const JWT_EXPIRES_IN = '7d';
  * @param {Object} user - User object with id, email, displayName
  * @returns {string} JWT token
  */
-export function generateToken(user) {
+function generateToken(user) {
     const payload = {
         id: user.id,
         email: user.email,
@@ -30,7 +30,7 @@ export function generateToken(user) {
  * @param {string} token - JWT token to verify
  * @returns {Object} Decoded token payload
  */
-export function verifyToken(token) {
+function verifyToken(token) {
     try {
         return jwt.verify(token, JWT_SECRET, {
             issuer: 'publish3d-api',
@@ -46,7 +46,7 @@ export function verifyToken(token) {
  * @param {string} password - Plain text password
  * @returns {string} Hashed password
  */
-export async function hashPassword(password) {
+async function hashPassword(password) {
     const saltRounds = 12;
     return await bcrypt.hash(password, saltRounds);
 }
@@ -57,7 +57,7 @@ export async function hashPassword(password) {
  * @param {string} hash - Hashed password
  * @returns {boolean} True if passwords match
  */
-export async function comparePassword(password, hash) {
+async function comparePassword(password, hash) {
     return await bcrypt.compare(password, hash);
 }
 
@@ -66,7 +66,7 @@ export async function comparePassword(password, hash) {
  * @param {number} length - Token length (default: 32)
  * @returns {string} Random token
  */
-export function generateSecureToken(length = 32) {
+function generateSecureToken(length = 32) {
     return uuidv4().replace(/-/g, '') + Math.random().toString(36).substring(2, 2 + length);
 }
 
@@ -75,7 +75,7 @@ export function generateSecureToken(length = 32) {
  * @param {string} authHeader - Authorization header value
  * @returns {string|null} Extracted token or null
  */
-export function extractTokenFromHeader(authHeader) {
+function extractTokenFromHeader(authHeader) {
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
         return null;
     }
@@ -85,7 +85,7 @@ export function extractTokenFromHeader(authHeader) {
 /**
  * Middleware to authenticate JWT tokens
  */
-export function authenticateToken(req, res, next) {
+function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization'];
     const token = extractTokenFromHeader(authHeader);
     
@@ -115,7 +115,7 @@ export function authenticateToken(req, res, next) {
 /**
  * Middleware to check RGPD consent
  */
-export function requireRGPDConsent(req, res, next) {
+function requireRGPDConsent(req, res, next) {
     if (!req.user.rgpdConsent) {
         return res.status(403).json({
             error: {
@@ -127,5 +127,13 @@ export function requireRGPDConsent(req, res, next) {
     next();
 }
 
-
-
+module.exports = {
+    generateToken,
+    verifyToken,
+    hashPassword,
+    comparePassword,
+    generateSecureToken,
+    extractTokenFromHeader,
+    authenticateToken,
+    requireRGPDConsent
+};

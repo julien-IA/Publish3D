@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CVService } from '../services/CVService.js';
+import { QRCodeService } from '../services/QRCodeService.js';
+import { CVAnalyticsService } from '../services/CVAnalyticsService.js';
 
 const CVSharing = ({ cvData, onBack, onEdit }) => {
     const [shareToken, setShareToken] = useState(null);
@@ -11,6 +13,8 @@ const CVSharing = ({ cvData, onBack, onEdit }) => {
     const [success, setSuccess] = useState(null);
     const [analytics, setAnalytics] = useState(null);
     const [cvService] = useState(new CVService());
+    const [qrCodeService] = useState(new QRCodeService());
+    const [analyticsService] = useState(new CVAnalyticsService());
 
     useEffect(() => {
         generateShareToken();
@@ -27,13 +31,22 @@ const CVSharing = ({ cvData, onBack, onEdit }) => {
             
             setShareToken(mockToken);
             setShareUrl(mockShareUrl);
-            setQrCodeData(cvService.generateQRCodeData(mockToken));
+            
+            // Generate QR code
+            try {
+                const qrCodeDataUrl = await qrCodeService.generateCVQRCode(mockShareUrl);
+                setQrCodeData(qrCodeDataUrl);
+            } catch (qrError) {
+                console.error('Failed to generate QR code:', qrError);
+                setQrCodeData(null);
+            }
 
-            // Mock analytics
+            // Get real analytics
+            const analyticsData = analyticsService.getAnalyticsSummary(mockToken);
             setAnalytics({
-                viewCount: Math.floor(Math.random() * 50),
-                recentViews: Math.floor(Math.random() * 10),
-                lastViewedAt: new Date().toISOString(),
+                viewCount: analyticsData.summary.views30d,
+                recentViews: analyticsData.summary.uniqueUsers30d,
+                lastViewedAt: analyticsData.lastUpdated,
                 shareUrl: mockShareUrl
             });
 
@@ -67,25 +80,19 @@ const CVSharing = ({ cvData, onBack, onEdit }) => {
         await generateShareToken();
     };
 
-    const downloadQRCode = () => {
-        // In a real app, this would generate and download a QR code image
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = 200;
-        canvas.height = 200;
-        
-        // Simple QR code placeholder
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, 200, 200);
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(20, 20, 160, 160);
-        ctx.fillStyle = '#000';
-        ctx.fillRect(40, 40, 120, 120);
-        
-        const link = document.createElement('a');
-        link.download = 'cv-qr-code.png';
-        link.href = canvas.toDataURL();
-        link.click();
+    const downloadQRCode = async () => {
+        try {
+            if (qrCodeData) {
+                qrCodeService.downloadQRCode(qrCodeData, 'cv-qr-code.png');
+            } else {
+                // Generate QR code if not available
+                const qrCodeDataUrl = await qrCodeService.generateCVQRCode(shareUrl);
+                qrCodeService.downloadQRCode(qrCodeDataUrl, 'cv-qr-code.png');
+            }
+        } catch (error) {
+            console.error('Failed to download QR code:', error);
+            setError('Erreur lors du téléchargement du QR code');
+        }
     };
 
     const shareOnSocialMedia = (platform) => {
@@ -110,6 +117,14 @@ const CVSharing = ({ cvData, onBack, onEdit }) => {
         }
 
         window.open(url, '_blank', 'width=600,height=400');
+        
+        // Track social media share
+        if (shareToken) {
+            analyticsService.trackInteraction(shareToken, 'share', {
+                platform: platform,
+                url: url
+            });
+        }
     };
 
     return (
@@ -164,16 +179,26 @@ const CVSharing = ({ cvData, onBack, onEdit }) => {
                 <div className="sharing-section">
                     <h2>QR Code</h2>
                     <div className="qr-code-container">
-                        <div className="qr-code-placeholder">
-                            <div className="qr-code-grid">
-                                {Array.from({ length: 25 }, (_, i) => (
-                                    <div
-                                        key={i}
-                                        className={`qr-square ${Math.random() > 0.5 ? 'filled' : ''}`}
-                                    />
-                                ))}
+                        {qrCodeData ? (
+                            <div className="qr-code-display">
+                                <img 
+                                    src={qrCodeData} 
+                                    alt="QR Code pour le CV" 
+                                    className="qr-code-image"
+                                />
                             </div>
-                        </div>
+                        ) : (
+                            <div className="qr-code-placeholder">
+                                <div className="qr-code-grid">
+                                    {Array.from({ length: 25 }, (_, i) => (
+                                        <div
+                                            key={i}
+                                            className={`qr-square ${Math.random() > 0.5 ? 'filled' : ''}`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                         <button
                             onClick={downloadQRCode}
                             className="btn btn-secondary"

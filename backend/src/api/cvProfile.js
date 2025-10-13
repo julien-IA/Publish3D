@@ -1,8 +1,9 @@
-const express = require('express');
+import express from 'express';
+import { CVService } from '../services/CVService.js';
+import { authenticateToken as auth } from '../middleware/auth.js';
+import { logger } from '../utils/logger.js';
+
 const router = express.Router();
-const { CVService } = require('../services/CVService');
-const auth = require('../middleware/auth');
-const logger = require('../utils/logger');
 
 const cvService = new CVService();
 
@@ -239,4 +240,4 @@ router.get('/:id/analytics', auth, async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

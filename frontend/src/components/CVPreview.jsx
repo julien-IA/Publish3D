@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { CVTemplateService } from '../services/CVTemplateService.js';
+import '../styles/cv-templates.css';
 
 const CVPreview = ({ cvData, onBack, onEdit, onShare }) => {
     const [currentTemplate, setCurrentTemplate] = useState('modern');
     const [isPrintMode, setIsPrintMode] = useState(false);
+    const [templateService] = useState(new CVTemplateService());
 
-    const templates = [
-        { id: 'modern', name: 'Moderne', preview: '🎨' },
-        { id: 'classic', name: 'Classique', preview: '📄' },
-        { id: 'creative', name: 'Créatif', preview: '✨' },
-        { id: 'minimal', name: 'Minimaliste', preview: '⚪' }
-    ];
+    const templates = templateService.getAllTemplates();
 
     const formatDate = (dateString) => {
         if (!dateString) return '';
@@ -204,6 +202,18 @@ const CVPreview = ({ cvData, onBack, onEdit, onShare }) => {
         }, 100);
     };
 
+    const handleTemplateChange = (templateId) => {
+        setCurrentTemplate(templateId);
+    };
+
+    useEffect(() => {
+        // Apply template styles when template changes
+        const cvDocument = document.querySelector('.cv-document');
+        if (cvDocument) {
+            templateService.applyTemplate(currentTemplate, cvDocument);
+        }
+    }, [currentTemplate, templateService]);
+
     return (
         <div className={`cv-preview ${isPrintMode ? 'print-mode' : ''}`}>
             {!isPrintMode && (
@@ -227,7 +237,7 @@ const CVPreview = ({ cvData, onBack, onEdit, onShare }) => {
                         <label>Modèle :</label>
                         <select 
                             value={currentTemplate} 
-                            onChange={(e) => setCurrentTemplate(e.target.value)}
+                            onChange={(e) => handleTemplateChange(e.target.value)}
                         >
                             {templates.map(template => (
                                 <option key={template.id} value={template.id}>

@@ -1,13 +1,796 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish3D - Plateforme de Publication 3D</title>
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <style>
+        /* Styles de base pour éviter le flash de contenu non stylé */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #f8f9fa;
+        }
+        
+        #root {
+            min-height: 100vh;
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-size: 1.2rem;
+            color: #667eea;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Styles pour les pages */
+        .page {
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        .page-header {
+            background: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Styles pour les cartes sociales */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .social-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .social-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Styles pour l'upload */
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            background: #f8f9fa;
+            margin-top: 1rem;
+        }
+        
+        .upload-placeholder {
+            color: #666;
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Styles pour les formulaires */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 6px;
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        /* Styles pour le CV */
+        .cv-section {
+            margin-top: 1rem;
+        }
+        
+        .cv-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .cv-period {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cv-description {
+            color: #666;
+        }
+        
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .sharing-section {
+            margin-top: 1rem;
+        }
+        
+        .share-link {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .share-link .form-input {
+            flex: 1;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .qr-placeholder {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Styles pour les comptes sociaux */
+        .accounts-list {
+            margin-top: 1rem;
+        }
+        
+        .account-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .account-icon {
+            font-size: 2rem;
+        }
+        
+        .account-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-badge.connected {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-badge.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Styles pour la protection */
+        .protection-settings {
+            margin-top: 1rem;
+        }
+        
+        .setting-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .setting-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        /* Navigation */
+        .navigation {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .account-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .account-status {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .share-link {
+                flex-direction: column;
+            }
+        }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root">
+        <div class="loading">
+            <div class="spinner"></div>
+            Chargement de Publish3D...
+        </div>
+    </div>
+    
+    <!-- Application Publish3D Simplifiée -->
+    <script>
+        // Application Publish3D - Version simplifiée
+        class Publish3DApp {
+            constructor() {
+                this.currentPage = 'home';
+                this.init();
+            }
+            
+            init() {
+                this.render();
+                this.setupNavigation();
+            }
+            
+            setupNavigation() {
+                // Gestion de la navigation
+                document.addEventListener('click', (e) => {
+                    if (e.target.matches('[data-page]')) {
+                        e.preventDefault();
+                        this.navigateTo(e.target.dataset.page);
+                    }
+                });
+                
+                // Gestion du bouton retour
+                window.addEventListener('popstate', () => {
+                    this.updatePageFromURL();
+                });
+                
+                this.updatePageFromURL();
+            }
+            
+            navigateTo(page) {
+                this.currentPage = page;
+                history.pushState({}, '', `/${page === 'home' ? '' : page}`);
+                this.render();
+            }
+            
+            updatePageFromURL() {
+                const path = window.location.pathname;
+                if (path === '/' || path === '') {
+                    this.currentPage = 'home';
+                } else {
+                    this.currentPage = path.substring(1);
+                }
+                this.render();
+            }
+            
+            render() {
+                const root = document.getElementById('root');
+                root.innerHTML = this.getPageContent();
+            }
+            
+            getPageContent() {
+                switch(this.currentPage) {
+                    case 'publication':
+                        return this.getPublicationPage();
+                    case 'cv':
+                        return this.getCVPage();
+                    case 'social-accounts':
+                        return this.getSocialAccountsPage();
+                    default:
+                        return this.getHomePage();
+                }
+            }
+            
+            getHomePage() {
+                return `
+                    <div class="homepage">
+                        <header class="homepage-header">
+                            <div class="container">
+                                <h1 class="logo">Publish3D</h1>
+                                <p class="tagline">Plateforme de Publication 3D pour Étudiants</p>
+                            </div>
+                        </header>
+
+                        <main class="homepage-main">
+                            <div class="container">
+                                <section class="hero">
+                                    <h2>Maximisez votre visibilité sur les réseaux sociaux</h2>
+                                    <p>
+                                        Publiez vos créations 3D sur plusieurs plateformes simultanément, 
+                                        créez votre CV professionnel et protégez vos œuvres.
+                                    </p>
+                                    <div class="cta-buttons">
+                                        <a href="#" data-page="publication" class="btn btn-primary">
+                                            Publier une œuvre
+                                        </a>
+                                        <a href="#" data-page="cv" class="btn btn-secondary">
+                                            Créer mon CV
+                                        </a>
+                                    </div>
+                                </section>
+
+                                <section class="features">
+                                    <div class="feature-grid">
+                                        <div class="feature-card">
+                                            <div class="feature-icon">📱</div>
+                                            <h3>Publication Multi-Réseaux</h3>
+                                            <p>
+                                                Publiez simultanément sur Instagram, LinkedIn, Twitter et TikTok 
+                                                pour maximiser votre visibilité.
+                                            </p>
+                                            <a href="#" data-page="publication" class="feature-link">
+                                                Commencer →
+                                            </a>
+                                        </div>
+
+                                        <div class="feature-card">
+                                            <div class="feature-icon">📄</div>
+                                            <h3>CV Intégré</h3>
+                                            <p>
+                                                Créez et partagez facilement votre CV professionnel 
+                                                avec votre portfolio intégré.
+                                            </p>
+                                            <a href="#" data-page="cv" class="feature-link">
+                                                Créer mon CV →
+                                            </a>
+                                        </div>
+
+                                        <div class="feature-card">
+                                            <div class="feature-icon">🛡️</div>
+                                            <h3>Protection des Œuvres</h3>
+                                            <p>
+                                                Protégez vos créations avec des watermarks et 
+                                                métadonnées de copyright.
+                                            </p>
+                                            <a href="#" data-page="social-accounts" class="feature-link">
+                                                Protéger →
+                                            </a>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section class="stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">4</div>
+                                        <div class="stat-label">Réseaux sociaux</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">100%</div>
+                                        <div class="stat-label">RGPD compliant</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">80%</div>
+                                        <div class="stat-label">Gain de temps</div>
+                                    </div>
+                                </section>
+                            </div>
+                        </main>
+
+                        <footer class="homepage-footer">
+                            <div class="container">
+                                <p>&copy; 2025 Publish3D - Plateforme pour étudiants en animation 3D</p>
+                            </div>
+                        </footer>
+                    </div>
+                `;
+            }
+            
+            getPublicationPage() {
+                return `
+                    <div class="page">
+                        <div class="page-header">
+                            <div class="container">
+                                <h1 class="page-title">Publication Multi-Réseaux</h1>
+                                <p class="page-subtitle">Publiez vos créations sur plusieurs réseaux sociaux simultanément</p>
+                            </div>
+                        </div>
+                        
+                        <div class="container">
+                            <div class="card">
+                                <h2>📱 Sélectionner vos réseaux sociaux</h2>
+                                <div class="social-grid">
+                                    <div class="social-card">
+                                        <div class="social-icon">📷</div>
+                                        <h3>Instagram</h3>
+                                        <p>Partagez vos créations visuelles</p>
+                                        <button class="btn btn-primary">Connecter</button>
+                                    </div>
+                                    <div class="social-card">
+                                        <div class="social-icon">💼</div>
+                                        <h3>LinkedIn</h3>
+                                        <p>Professionnalisez votre présence</p>
+                                        <button class="btn btn-primary">Connecter</button>
+                                    </div>
+                                    <div class="social-card">
+                                        <div class="social-icon">🐦</div>
+                                        <h3>Twitter</h3>
+                                        <p>Engagez votre communauté</p>
+                                        <button class="btn btn-primary">Connecter</button>
+                                    </div>
+                                    <div class="social-card">
+                                        <div class="social-icon">🎵</div>
+                                        <h3>TikTok</h3>
+                                        <p>Créez du contenu viral</p>
+                                        <button class="btn btn-primary">Connecter</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>🎨 Uploader votre œuvre</h2>
+                                <div class="upload-area">
+                                    <div class="upload-placeholder">
+                                        <div class="upload-icon">📁</div>
+                                        <p>Glissez-déposez votre fichier ici</p>
+                                        <p class="upload-hint">Formats supportés: JPG, PNG, MP4, MOV</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>⚙️ Paramètres de publication</h2>
+                                <form class="publication-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-textarea" placeholder="Décrivez votre création..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Hashtags</label>
+                                        <input type="text" class="form-input" placeholder="#animation3d #portfolio #art">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Programmation</label>
+                                        <input type="datetime-local" class="form-input">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Publier maintenant</button>
+                                </form>
+                            </div>
+                            
+                            <div class="navigation">
+                                <a href="#" data-page="home" class="btn btn-secondary">← Retour à l'accueil</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            getCVPage() {
+                return `
+                    <div class="page">
+                        <div class="page-header">
+                            <div class="container">
+                                <h1 class="page-title">Mon CV Professionnel</h1>
+                                <p class="page-subtitle">Créez et partagez votre CV avec votre portfolio intégré</p>
+                            </div>
+                        </div>
+                        
+                        <div class="container">
+                            <div class="card">
+                                <h2>👤 Informations personnelles</h2>
+                                <form class="cv-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Nom complet</label>
+                                            <input type="text" class="form-input" placeholder="Votre nom">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-input" placeholder="votre@email.com">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-input" placeholder="+33 1 23 45 67 89">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Adresse</label>
+                                        <input type="text" class="form-input" placeholder="Votre adresse">
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>🎓 Formation</h2>
+                                <div class="cv-section">
+                                    <div class="cv-item">
+                                        <h3>Master Animation 3D</h3>
+                                        <p class="cv-period">2022 - 2024</p>
+                                        <p class="cv-description">École Supérieure d'Animation 3D</p>
+                                    </div>
+                                    <button class="btn btn-secondary">+ Ajouter une formation</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>💼 Expérience</h2>
+                                <div class="cv-section">
+                                    <div class="cv-item">
+                                        <h3>Stagiaire Animateur 3D</h3>
+                                        <p class="cv-period">Été 2023</p>
+                                        <p class="cv-description">Studio d'animation - Création d'animations pour jeux vidéo</p>
+                                    </div>
+                                    <button class="btn btn-secondary">+ Ajouter une expérience</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>🛠️ Compétences</h2>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">Maya</span>
+                                    <span class="skill-tag">Blender</span>
+                                    <span class="skill-tag">ZBrush</span>
+                                    <span class="skill-tag">After Effects</span>
+                                    <span class="skill-tag">Photoshop</span>
+                                    <span class="skill-tag">Unity</span>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>🔗 Partage</h2>
+                                <div class="sharing-section">
+                                    <p>Votre CV est accessible via ce lien :</p>
+                                    <div class="share-link">
+                                        <input type="text" class="form-input" value="https://publish3d.com/cv/john-doe-123" readonly>
+                                        <button class="btn btn-primary">Copier le lien</button>
+                                    </div>
+                                    <div class="qr-code">
+                                        <div class="qr-placeholder">📱</div>
+                                        <p>QR Code pour partage mobile</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="navigation">
+                                <a href="#" data-page="home" class="btn btn-secondary">← Retour à l'accueil</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            getSocialAccountsPage() {
+                return `
+                    <div class="page">
+                        <div class="page-header">
+                            <div class="container">
+                                <h1 class="page-title">Comptes Réseaux Sociaux</h1>
+                                <p class="page-subtitle">Gérez vos connexions aux plateformes sociales</p>
+                            </div>
+                        </div>
+                        
+                        <div class="container">
+                            <div class="card">
+                                <h2>🔗 Comptes connectés</h2>
+                                <div class="accounts-list">
+                                    <div class="account-item">
+                                        <div class="account-info">
+                                            <div class="account-icon">📷</div>
+                                            <div>
+                                                <h3>Instagram</h3>
+                                                <p>@votre_compte_instagram</p>
+                                            </div>
+                                        </div>
+                                        <div class="account-status">
+                                            <span class="status-badge connected">Connecté</span>
+                                            <button class="btn btn-secondary">Déconnecter</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="account-item">
+                                        <div class="account-info">
+                                            <div class="account-icon">💼</div>
+                                            <div>
+                                                <h3>LinkedIn</h3>
+                                                <p>Non connecté</p>
+                                            </div>
+                                        </div>
+                                        <div class="account-status">
+                                            <span class="status-badge disconnected">Non connecté</span>
+                                            <button class="btn btn-primary">Connecter</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="account-item">
+                                        <div class="account-info">
+                                            <div class="account-icon">🐦</div>
+                                            <div>
+                                                <h3>Twitter</h3>
+                                                <p>Non connecté</p>
+                                            </div>
+                                        </div>
+                                        <div class="account-status">
+                                            <span class="status-badge disconnected">Non connecté</span>
+                                            <button class="btn btn-primary">Connecter</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="account-item">
+                                        <div class="account-info">
+                                            <div class="account-icon">🎵</div>
+                                            <div>
+                                                <h3>TikTok</h3>
+                                                <p>Non connecté</p>
+                                            </div>
+                                        </div>
+                                        <div class="account-status">
+                                            <span class="status-badge disconnected">Non connecté</span>
+                                            <button class="btn btn-primary">Connecter</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h2>🛡️ Protection des œuvres</h2>
+                                <div class="protection-settings">
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" checked>
+                                            Watermark automatique
+                                        </label>
+                                        <p class="setting-description">Ajoute automatiquement un watermark à vos images</p>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" checked>
+                                            Métadonnées de copyright
+                                        </label>
+                                        <p class="setting-description">Inclut vos informations de copyright dans les fichiers</p>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox">
+                                            Traçabilité des téléchargements
+                                        </label>
+                                        <p class="setting-description">Enregistre qui télécharge vos œuvres</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="navigation">
+                                <a href="#" data-page="home" class="btn btn-secondary">← Retour à l'accueil</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Initialisation de l'application
+        document.addEventListener('DOMContentLoaded', () => {
+            new Publish3DApp();
+        });
+    </script>
   </body>
 </html>

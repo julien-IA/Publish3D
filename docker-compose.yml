@@ -16,6 +16,12 @@ services:
       - ./backend/config/database.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
       - publish3d-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U publish3d -d publish3d"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
   # Backend API
   backend:
@@ -27,17 +33,19 @@ services:
       NODE_ENV: development
       PORT: 3001
       DATABASE_URL: postgresql://publish3d:publish3d123@postgres:5432/publish3d
-      JWT_SECRET: dev-jwt-secret-key
+      JWT_SECRET: dev-jwt-secret-key-change-in-production
+      JWT_EXPIRES_IN: 24h
     ports:
       - "3001:3001"
     volumes:
       - ./backend:/app
       - /app/node_modules
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     networks:
       - publish3d-network
-    command: npm run dev
+    restart: unless-stopped
 
   # Frontend React App
   frontend:
@@ -46,6 +54,7 @@ services:
       dockerfile: Dockerfile
     container_name: publish3d-frontend
     environment:
+      REACT_APP_API_URL: http://localhost:3001
       VITE_API_URL: http://localhost:3001
     ports:
       - "3000:3000"
@@ -56,13 +65,4 @@ services:
       - backend
     networks:
       - publish3d-network
-    command: npm run dev
-
-volumes:
-  postgres_data:
-
-networks:
-  publish3d-network:
-    driver: bridge
-
-
+    

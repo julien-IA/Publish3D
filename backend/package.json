@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Backend API for Publish3D - 3D Animation Student Portfolio Platform",
   "main": "src/index.js",
-  "type": "module",
+  "type": "commonjs",
   "directories": {
     "test": "tests"
   },
@@ -14,19 +14,29 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
   },
-  "keywords": ["3d", "animation", "portfolio", "social-media", "rgpd"],
+  "keywords": [
+    "3d",
+    "animation",
+    "portfolio",
+    "social-media",
+    "rgpd"
+  ],
   "author": "Publish3D Team",
   "license": "MIT",
   "dependencies": {
+    "axios": "^1.6.7",
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "express-validator": "^7.0.1",
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
     "multer": "^1.4.5-lts.1",
     "pg": "^8.11.3",
+    "sequelize": "^6.35.2",
     "sharp": "^0.33.0",
     "uuid": "^9.0.1"
   },

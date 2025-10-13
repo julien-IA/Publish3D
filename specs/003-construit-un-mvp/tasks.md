@@ -56,6 +56,33 @@ description: "Task list template for feature implementation"
 
 ---
 
+## Phase 0: User Story 0 - Création de Compte Minimal (Priority: P0) 🎯 FOUNDATION
+
+**Goal**: Permettre aux nouveaux utilisateurs de créer un compte et se connecter à l'application
+
+**Independent Test**: Un nouvel utilisateur peut créer un compte avec email + mot de passe + nom en moins de 1 minute
+
+### Implementation for User Story 0
+
+- [x] T082 [P] [US0] Create UserRegistration model in backend/src/models/UserRegistration.js
+- [x] T083 [US0] Implement RegistrationService in backend/src/services/RegistrationService.js (depends on T082)
+- [x] T084 [US0] Create registration API endpoints in backend/src/api/registration.js
+- [x] T085 [US0] Create login API endpoints in backend/src/api/auth.js
+- [x] T086 [US0] Implement password hashing and validation utilities
+- [x] T087 [US0] Create LoginPage component in frontend/src/pages/LoginPage.jsx
+- [x] T088 [US0] Create RegistrationPage component in frontend/src/pages/RegistrationPage.jsx
+- [x] T089 [US0] Implement authentication state management in frontend/src/services/AuthService.js
+- [x] T090 [US0] Add authentication guards to protected routes
+- [x] T091 [US0] Create authentication context and hooks
+- [x] T092 [US0] Implement session persistence (localStorage/JWT)
+- [x] T093 [US0] Add logout functionality
+- [x] T094 [US0] Create authentication error handling and validation
+- [x] T095 [US0] Add authentication status indicators in navigation
+
+**Checkpoint**: At this point, User Story 0 should be fully functional - users can create accounts and log in
+
+---
+
 ## Phase 3: User Story 1 - Publication Multi-Réseaux (Priority: P1) 🎯 MVP
 
 **Goal**: Permettre aux étudiants de publier leurs œuvres sur plusieurs réseaux sociaux simultanément
@@ -96,8 +123,8 @@ description: "Task list template for feature implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T038 [P] [US2] Create CVProfile model in backend/src/models/CVProfile.js
-- [ ] T039 [US2] Implement CVService in backend/src/services/CVService.js (depends on T038)
+- [x] T038 [P] [US2] Create CVProfile model in backend/src/models/CVProfile.js
+- [x] T039 [US2] Implement CVService in backend/src/services/CVService.js (depends on T038)
 - [x] T040 [US2] Create CV profile API endpoints in backend/src/api/cvProfile.js
 - [x] T041 [US2] Implement share token generation and validation
 - [x] T042 [US2] Create public CV access endpoint (no authentication required)
@@ -111,9 +138,9 @@ description: "Task list template for feature implementation"
 - [x] T050 [US2] Create ExperienceForm component in frontend/src/components/ExperienceForm.jsx
 - [x] T051 [US2] Create SkillsForm component in frontend/src/components/SkillsForm.jsx
 - [x] T052 [US2] Create PortfolioSelector component in frontend/src/components/PortfolioSelector.jsx
-- [ ] T053 [US2] Implement CV template system and styling
-- [ ] T054 [US2] Implement QR code generation for CV sharing
-- [ ] T055 [US2] Add CV analytics and view tracking
+- [x] T053 [US2] Implement CV template system and styling
+- [x] T054 [US2] Implement QR code generation for CV sharing
+- [x] T055 [US2] Add CV analytics and view tracking
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -171,16 +198,18 @@ description: "Task list template for feature implementation"
 
 - **Setup (Phase 1)**: No dependencies - can start immediately
 - **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
-- **User Stories (Phase 3+)**: All depend on Foundational phase completion
+- **User Story 0 (Phase 0)**: Depends on Foundational completion - CRITICAL for all other user stories
+- **User Stories (Phase 3+)**: All depend on Foundational + User Story 0 completion
   - User stories can then proceed in parallel (if staffed)
-  - Or sequentially in priority order (P1 → P2 → P3)
+  - Or sequentially in priority order (P0 → P1 → P2 → P3)
 - **Polish (Final Phase)**: Depends on all desired user stories being complete
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P1)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
-- **User Story 3 (P1)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable
+- **User Story 0 (P0)**: Can start after Foundational (Phase 2) - CRITICAL PREREQUISITE for all other stories
+- **User Story 1 (P1)**: Can start after Foundational (Phase 2) + User Story 0 - Requires authenticated users
+- **User Story 2 (P1)**: Can start after Foundational (Phase 2) + User Story 0 - Requires authenticated users
+- **User Story 3 (P1)**: Can start after Foundational (Phase 2) + User Story 0 - Requires authenticated users
 
 ### Within Each User Story
 
@@ -218,21 +247,23 @@ Task: "Implement OAuth integration for TikTok in backend/src/services/TikTokServ
 
 ## Implementation Strategy
 
-### MVP First (User Story 1 Only)
+### MVP First (User Story 0 + 1)
 
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
-5. Deploy/demo if ready
+3. Complete Phase 0: User Story 0 (CRITICAL - enables user access)
+4. Complete Phase 3: User Story 1
+5. **STOP and VALIDATE**: Test User Story 0 + 1 independently
+6. Deploy/demo if ready
 
 ### Incremental Delivery
 
 1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently → Deploy/Demo
-4. Add User Story 3 → Test independently → Deploy/Demo
-5. Each story adds value without breaking previous stories
+2. Add User Story 0 → Test independently → Users can create accounts (FOUNDATION!)
+3. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
+4. Add User Story 2 → Test independently → Deploy/Demo
+5. Add User Story 3 → Test independently → Deploy/Demo
+6. Each story adds value without breaking previous stories
 
 ### Parallel Team Strategy
 
@@ -240,10 +271,14 @@ With multiple developers:
 
 1. Team completes Setup + Foundational together
 2. Once Foundational is done:
+   - Developer A: User Story 0 (CRITICAL - must complete first)
+   - Developer B: Prepares User Story 1 (waits for US0)
+   - Developer C: Prepares User Story 2 (waits for US0)
+3. Once User Story 0 is complete:
    - Developer A: User Story 1
-   - Developer B: User Story 2
+   - Developer B: User Story 2  
    - Developer C: User Story 3
-3. Stories complete and integrate independently
+4. Stories complete and integrate independently
 
 ---
 

@@ -1,0 +1,832 @@
+/**
+ * CV Template System Styles
+ * Supports multiple CV templates: modern, classic, creative, minimal
+ */
+
+/* Base CV Document Styles */
+.cv-document {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.cv-document * {
+  box-sizing: border-box;
+}
+
+/* Print Styles */
+@media print {
+  .cv-document {
+    box-shadow: none;
+    margin: 0;
+    padding: 20px;
+    max-width: none;
+  }
+  
+  .cv-document .no-print {
+    display: none;
+  }
+}
+
+/* Template: Modern */
+.template-modern .cv-document {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.template-modern .cv-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  text-align: center;
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.template-modern .cv-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+}
+
+.template-modern .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.template-modern .contact-icon {
+  font-size: 1.2rem;
+}
+
+.template-modern .cv-summary {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border-left: 5px solid #667eea;
+}
+
+.template-modern .section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #667eea;
+  position: relative;
+}
+
+.template-modern .section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: #764ba2;
+}
+
+.template-modern .education-item,
+.template-modern .experience-item {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.template-modern .education-item:hover,
+.template-modern .experience-item:hover {
+  transform: translateY(-2px);
+}
+
+.template-modern .education-degree,
+.template-modern .experience-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.template-modern .education-institution,
+.template-modern .experience-company {
+  font-weight: 500;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.template-modern .education-date,
+.template-modern .experience-date {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.template-modern .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.template-modern .skill-item {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.template-modern .skill-name {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.template-modern .skill-bar {
+  height: 8px;
+  background: #ecf0f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.template-modern .skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+.template-modern .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.template-modern .portfolio-item {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.template-modern .portfolio-item:hover {
+  transform: translateY(-5px);
+}
+
+.template-modern .portfolio-thumbnail img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.template-modern .portfolio-content {
+  padding: 20px;
+}
+
+.template-modern .portfolio-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.template-modern .portfolio-links {
+  margin-top: 15px;
+}
+
+.template-modern .portfolio-link {
+  display: inline-block;
+  margin-right: 15px;
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.template-modern .portfolio-link:hover {
+  color: #764ba2;
+}
+
+/* Template: Classic */
+.template-classic .cv-document {
+  background: white;
+  border: 2px solid #34495e;
+}
+
+.template-classic .cv-name {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  text-align: center;
+  border-bottom: 2px solid #34495e;
+  padding-bottom: 15px;
+}
+
+.template-classic .cv-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+.template-classic .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34495e;
+}
+
+.template-classic .cv-summary {
+  margin-bottom: 30px;
+  padding: 20px 0;
+  border-top: 1px solid #bdc3c7;
+  border-bottom: 1px solid #bdc3c7;
+}
+
+.template-classic .section-title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.template-classic .education-item,
+.template-classic .experience-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.template-classic .education-item:last-child,
+.template-classic .experience-item:last-child {
+  border-bottom: none;
+}
+
+.template-classic .education-degree,
+.template-classic .experience-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.template-classic .education-institution,
+.template-classic .experience-company {
+  font-weight: 400;
+  color: #34495e;
+  margin-bottom: 5px;
+}
+
+.template-classic .education-date,
+.template-classic .experience-date {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  float: right;
+}
+
+.template-classic .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.template-classic .skill-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.template-classic .skill-name {
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.template-classic .skill-bar {
+  height: 4px;
+  background: #ecf0f1;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.template-classic .skill-progress {
+  height: 100%;
+  background: #34495e;
+}
+
+.template-classic .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.template-classic .portfolio-item {
+  border: 1px solid #bdc3c7;
+  padding: 15px;
+}
+
+.template-classic .portfolio-thumbnail img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.template-classic .portfolio-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.template-classic .portfolio-link {
+  color: #34495e;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+/* Template: Creative */
+.template-creative .cv-document {
+  background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.template-creative .cv-name {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.template-creative .cv-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.template-creative .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.template-creative .contact-icon {
+  font-size: 1.3rem;
+}
+
+.template-creative .cv-summary {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  border: 3px solid #ff6b6b;
+  position: relative;
+}
+
+.template-creative .cv-summary::before {
+  content: '💡';
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  background: #ff6b6b;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.template-creative .section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  text-align: center;
+  position: relative;
+  padding: 15px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  border-radius: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.template-creative .education-item,
+.template-creative .experience-item {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  border-left: 5px solid #4ecdc4;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.template-creative .education-item:hover,
+.template-creative .experience-item:hover {
+  transform: scale(1.02);
+}
+
+.template-creative .education-item::before,
+.template-creative .experience-item::before {
+  content: '✨';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5rem;
+}
+
+.template-creative .education-degree,
+.template-creative .experience-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.template-creative .education-institution,
+.template-creative .experience-company {
+  font-weight: 600;
+  color: #ff6b6b;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.template-creative .education-date,
+.template-creative .experience-date {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  font-weight: 500;
+  background: #ecf0f1;
+  padding: 5px 10px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.template-creative .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.template-creative .skill-item {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  border: 2px solid #4ecdc4;
+}
+
+.template-creative .skill-name {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.template-creative .skill-bar {
+  height: 12px;
+  background: #ecf0f1;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.template-creative .skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b6b 0%, #4ecdc4 100%);
+  border-radius: 6px;
+}
+
+.template-creative .skill-percentage {
+  font-weight: 600;
+  color: #ff6b6b;
+}
+
+.template-creative .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.template-creative .portfolio-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #ff6b6b;
+  transition: transform 0.3s ease;
+}
+
+.template-creative .portfolio-item:hover {
+  transform: rotate(2deg) scale(1.05);
+}
+
+.template-creative .portfolio-thumbnail {
+  position: relative;
+}
+
+.template-creative .portfolio-thumbnail img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.template-creative .portfolio-thumbnail::after {
+  content: '🎨';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 107, 107, 0.9);
+  color: white;
+  padding: 8px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.template-creative .portfolio-content {
+  padding: 25px;
+}
+
+.template-creative .portfolio-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.template-creative .portfolio-links {
+  margin-top: 20px;
+}
+
+.template-creative .portfolio-link {
+  display: inline-block;
+  margin-right: 15px;
+  padding: 8px 15px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.template-creative .portfolio-link:hover {
+  transform: scale(1.1);
+}
+
+/* Template: Minimal */
+.template-minimal .cv-document {
+  background: white;
+  border: 1px solid #e0e0e0;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.template-minimal .cv-name {
+  font-size: 2rem;
+  font-weight: 300;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.template-minimal .cv-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 40px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.template-minimal .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.template-minimal .contact-icon {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.template-minimal .cv-summary {
+  margin-bottom: 40px;
+  padding: 20px 0;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+  font-style: italic;
+  color: #666;
+}
+
+.template-minimal .section-title {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.template-minimal .education-item,
+.template-minimal .experience-item {
+  margin-bottom: 25px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.template-minimal .education-item:last-child,
+.template-minimal .experience-item:last-child {
+  border-bottom: none;
+}
+
+.template-minimal .education-degree,
+.template-minimal .experience-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.template-minimal .education-institution,
+.template-minimal .experience-company {
+  font-weight: 300;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.template-minimal .education-date,
+.template-minimal .experience-date {
+  font-size: 0.8rem;
+  color: #999;
+  float: right;
+  font-weight: 300;
+}
+
+.template-minimal .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.template-minimal .skill-item {
+  padding: 10px 0;
+  text-align: center;
+}
+
+.template-minimal .skill-name {
+  font-weight: 300;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.template-minimal .skill-bar {
+  height: 2px;
+  background: #e0e0e0;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.template-minimal .skill-progress {
+  height: 100%;
+  background: #333;
+}
+
+.template-minimal .skill-percentage {
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 300;
+}
+
+.template-minimal .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.template-minimal .portfolio-item {
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  text-align: center;
+}
+
+.template-minimal .portfolio-thumbnail img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 15px;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.template-minimal .portfolio-item:hover .portfolio-thumbnail img {
+  filter: grayscale(0%);
+}
+
+.template-minimal .portfolio-title {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.template-minimal .portfolio-link {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #e0e0e0;
+  transition: border-color 0.3s ease;
+}
+
+.template-minimal .portfolio-link:hover {
+  border-bottom-color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cv-document {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .cv-name {
+    font-size: 1.8rem;
+  }
+  
+  .cv-contact {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .skills-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .education-date,
+  .experience-date {
+    float: none;
+    display: block;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-document {
+    padding: 15px;
+  }
+  
+  .cv-name {
+    font-size: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.2rem;
+  }
+  
+  .education-item,
+  .experience-item {
+    padding: 15px;
+  }
+}

@@ -1,12 +1,16 @@
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
+
+# Install curl for health check
+RUN apk add --no-cache curl
 
 # Copy package files
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci --only=production
+RUN npm install --legacy-peer-deps && \
+    npm cache clean --force
 
 # Copy source code
 COPY . .
@@ -27,6 +31,6 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:3001/health || exit 1
 
 # Start application
-CMD ["npm", "start"]
+CMD ["npm", "run", "dev"]
 
 

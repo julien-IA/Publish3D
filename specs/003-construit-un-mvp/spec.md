@@ -5,7 +5,34 @@
 **Status**: Draft  
 **Input**: User description: "Construit un mvp d'application à destination des etudiants en animation 3D. Cette application a deux objectifs, le premier est de gagner en visibilité sur les réseaux sociaux en facilitant la publication sur plusieurs réseau à la fois. Le deuxième objectif est d'embarquer le cv des étudiants afin qu'ils le diffuse plus facilement. Attention il est primordial de protéger les oeuvres publiées pour éviter les copies."
 
+## Clarifications
+
+### Session 2025-01-27
+
+- Q: Quelle architecture frontend doit être implémentée ? → A: Application React complète avec routing, pages, et composants Publish3D
+- Q: Quelle approche d'intégration réseaux sociaux doit être implémentée ? → A: Focus sur l'interface utilisateur, intégrations réelles en phase 2
+- Q: Quel niveau de protection des œuvres doit être implémenté ? → A: Protection simulée pour démonstration (UI seulement)
+- Q: Quelle approche de stockage des données doit être implémentée ? → A: Stockage hybride (local + base de données minimale)
+- Q: Quelle approche d'authentification utilisateur doit être implémentée ? → A: Authentification complète (inscription/connexion avec email)
+
 ## User Scenarios & Testing *(mandatory)*
+
+### User Story 0 - Création de Compte Minimal (Priority: P0) 🎯 FOUNDATION
+
+Un nouvel utilisateur veut créer un compte minimal pour accéder à l'application Publish3D.
+
+**Why this priority**: PRÉREQUIS pour toutes les autres User Stories - sans compte, aucune fonctionnalité n'est accessible
+
+**Independent Test**: Un nouvel utilisateur peut créer un compte avec email + mot de passe + nom en moins de 1 minute
+
+**Acceptance Scenarios**:
+
+1. **Given** un nouvel utilisateur, **When** il accède à l'application, **Then** il voit une option "Créer un compte" ou "Se connecter"
+2. **Given** un utilisateur sur la page d'inscription, **When** il saisit email + mot de passe + nom d'affichage, **Then** son compte est créé et il est automatiquement connecté
+3. **Given** un utilisateur avec compte existant, **When** il saisit ses identifiants sur la page de connexion, **Then** il accède à l'application
+4. **Given** un utilisateur non connecté, **When** il tente d'accéder à une page protégée, **Then** il est redirigé vers la page de connexion
+
+---
 
 ### User Story 1 - Publication Multi-Réseaux (Priority: P1)
 
@@ -67,16 +94,23 @@ Un étudiant veut protéger ses créations contre le plagiat et la copie non aut
 
 ### Functional Requirements
 
-- **FR-001**: Système DOIT permettre aux étudiants de lier leurs comptes réseaux sociaux (Instagram, LinkedIn, Twitter, TikTok)
-- **FR-002**: Système DOIT permettre la publication simultanée d'œuvres sur plusieurs réseaux sociaux
+- **FR-001**: Système DOIT permettre aux étudiants de lier leurs comptes réseaux sociaux (Instagram, LinkedIn, Twitter, TikTok) - Interface utilisateur uniquement en phase 1
+- **FR-002**: Système DOIT permettre la publication simultanée d'œuvres sur plusieurs réseaux sociaux - Simulation pour démonstration
 - **FR-003**: Système DOIT permettre aux étudiants de créer et gérer leur CV intégré
 - **FR-004**: Système DOIT générer des liens partageables pour le CV
-- **FR-005**: Système DOIT appliquer des mesures de protection aux œuvres (watermark, métadonnées)
-- **FR-006**: Système DOIT permettre la programmation de publications
+- **FR-005**: Système DOIT appliquer des mesures de protection aux œuvres (watermark, métadonnées) - Interface utilisateur simulée
+- **FR-006**: Système DOIT permettre la programmation de publications - Simulation pour démonstration
 - **FR-007**: Système DOIT notifier les utilisateurs du statut des publications
 - **FR-008**: Système DOIT permettre la gestion des paramètres de confidentialité par œuvre
 - **FR-009**: Système DOIT maintenir un historique des publications
 - **FR-010**: Système DOIT permettre la mise à jour automatique du CV partagé
+- **FR-011**: Système DOIT implémenter une authentification complète (inscription/connexion avec email)
+- **FR-012**: Système DOIT utiliser un stockage hybride (local + base de données minimale)
+- **FR-013**: Système DOIT permettre la création de compte avec email + mot de passe + nom d'affichage
+- **FR-014**: Système DOIT permettre la connexion avec email + mot de passe
+- **FR-015**: Système DOIT valider l'unicité de l'email lors de l'inscription
+- **FR-016**: Système DOIT maintenir la session utilisateur après connexion
+- **FR-017**: Système DOIT rediriger les utilisateurs non connectés vers la page de connexion
 
 ### Key Entities *(include if feature involves data)*
 
@@ -98,12 +132,30 @@ Un étudiant veut protéger ses créations contre le plagiat et la copie non aut
 - **SC-006**: 90% des étudiants réussissent à publier leur première œuvre sans aide
 - **SC-007**: Le temps de publication multi-réseaux est réduit de 80% par rapport à la publication manuelle
 - **SC-008**: 95% des recruteurs peuvent accéder au CV via le lien partagé sans problème technique
+- **SC-009**: 100% des nouveaux utilisateurs peuvent créer un compte en moins de 1 minute
+- **SC-010**: 95% des utilisateurs existants peuvent se connecter en moins de 30 secondes
+- **SC-011**: 99% des sessions utilisateur restent actives pendant la navigation
+
+## Technical Constraints *(clarified)*
+
+### Phase 1 Implementation Scope
+- **Frontend**: Application React complète avec routing, pages, et composants Publish3D
+- **Réseaux Sociaux**: Focus sur l'interface utilisateur, intégrations réelles en phase 2
+- **Protection**: Protection simulée pour démonstration (UI seulement)
+- **Stockage**: Stockage hybride (local + base de données minimale)
+- **Authentification**: Authentification complète (inscription/connexion avec email)
+
+### Simulation vs Real Implementation
+- Publication multi-réseaux : Simulation avec interface complète
+- Protection des œuvres : Interface utilisateur simulée
+- Intégrations OAuth : Interface de connexion simulée
+- CV partageable : Fonctionnalité complète avec base de données
 
 ## Assumptions
 
 - Les étudiants ont des comptes sur au moins 2 réseaux sociaux majeurs
-- Les réseaux sociaux permettent l'intégration via API (Instagram, LinkedIn, Twitter, TikTok)
+- Les réseaux sociaux permettront l'intégration via API en phase 2 (Instagram, LinkedIn, Twitter, TikTok)
 - Les œuvres sont principalement des images/vidéos de projets 3D
 - Les étudiants sont familiers avec les réseaux sociaux
-- La protection par watermark est acceptable pour les réseaux sociaux
+- La protection par watermark sera acceptable pour les réseaux sociaux en phase 2
 - Les étudiants veulent partager leurs œuvres publiquement (pas de contenu privé uniquement)

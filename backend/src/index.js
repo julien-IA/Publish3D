@@ -1,11 +1,14 @@
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-import dotenv from 'dotenv';
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const dotenv = require('dotenv');
 
 // Load environment variables
 dotenv.config();
+
+// Import database initialization
+const { testConnection, syncDatabase } = require('./config/initDatabase');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -49,13 +52,19 @@ app.get('/health', (req, res) => {
     });
 });
 
-// API routes will be added here
-// app.use('/api/v1/auth', authRoutes);
-// app.use('/api/v1/social-accounts', socialAccountRoutes);
-// app.use('/api/v1/publications', publicationRoutes);
-// app.use('/api/v1/cv-profile', cvProfileRoutes);
-// app.use('/api/v1/protection', protectionRoutes);
-// app.use('/api/v1/user', userRoutes);
+// Import API routes
+const socialAccountRoutes = require('./api/socialAccounts.js');
+const publicationRoutes = require('./api/publications.js');
+const cvProfileRoutes = require('./api/cvProfile.js');
+const registrationRoutes = require('./api/registration.js');
+const authRoutes = require('./api/auth.js');
+
+// API routes
+app.use('/api/social-accounts', socialAccountRoutes);
+app.use('/api/publications', publicationRoutes);
+app.use('/api/cv-profile', cvProfileRoutes);
+app.use('/api/registration', registrationRoutes);
+app.use('/api/auth', authRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -85,13 +94,17 @@ app.use('*', (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
     console.log(`🚀 Publish3D API server running on port ${PORT}`);
     console.log(`📊 Health check: http://localhost:${PORT}/health`);
     console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+    
+    // Test database connection and initialize
+    await testConnection();
+    await syncDatabase();
 });
 
-export default app;
+module.exports = app;
 
 
 
